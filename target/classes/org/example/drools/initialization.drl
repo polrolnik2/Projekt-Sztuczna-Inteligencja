@@ -1,0 +1,42 @@
+package org.example.drools;
+dialect "mvel"
+
+declare Question
+  id : String
+  text : String
+  options : java.util.List
+  optionNotes : java.util.Map
+  type : String
+  defaultOption : String
+end
+
+declare Answer
+  question : String
+  value : String
+end
+
+declare Result
+  game : String
+end
+
+
+rule "Init"
+when
+  not Question()
+  not Result()
+then
+  insert(new Question(
+    "gameType",
+    "WHAT TYPE OF GAME ARE YOU LOOKING FOR? DO YOU WANT TO HONE THE ULTIMATE WARRIOR, OR BUILD A MIGHTY NATION?",
+    [
+      ["SHOOTERS", "SHOOTERS: If it moves, I blow it up!"],
+      ["RPG", "RPGS: I'm all about the XP."],
+      ["STRATEGY", "STRATEGY: My empire will never be defeated!"],
+      ["WORLDS", "VIRTUAL WORLDS: Life is what you make it."]
+    ],
+    java.util.Collections.emptyMap(),
+    "RadioButton",
+    ""
+  ));
+end
+

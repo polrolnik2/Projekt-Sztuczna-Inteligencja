@@ -1,0 +1,426 @@
+package org.example.drools;
+dialect "mvel"
+
+query "gameResults"
+  Result($game : game)
+end
+
+rule "Recommend Battlestar Galactica"
+when
+  $answer : Answer(question == "space", value == "PRECISE")
+  $question : Question(id == "space")
+then
+  insert(new Result("BATTLESTAR GALACTICA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Ace Online"
+when
+  $answer : Answer(question == "space", value == "BATTLES")
+  $question : Question(id == "space")
+then
+  insert(new Result("ACE ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Wolf Team"
+when
+  $answer : Answer(question == "monster", value == "WEREWOLVES")
+  $question : Question(id == "monster")
+then
+  insert(new Result("WOLF TEAM"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Mission Against Terror"
+when
+  $answer : Answer(question == "monster", value == "MUMMIES")
+  $question : Question(id == "monster")
+then
+  insert(new Result("MISSION AGAINST TERROR"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend World of Tanks"
+when
+  $answer : Answer(question == "soldier", value == "TANK")
+  $question : Question(id == "soldier")
+then
+  insert(new Result("WORLD OF TANKS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Lost Saga"
+when
+  $answer : Answer(question == "soldier", value == "SOLDIER")
+  $question : Question(id == "soldier")
+then
+  insert(new Result("LOST SAGA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend World of Warcraft"
+when
+  $answer : Answer(question == "playedWow", value == "NO")
+  $question : Question(id == "playedWow")
+then
+  insert(new Result("WORLD OF WARCRAFT"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Shaiya"
+when
+  $answer : Answer(question == "intense", value == "YES")
+  $question : Question(id == "intense")
+then
+  insert(new Result("SHAIYA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Adventure Quest Worlds"
+when
+  $answer : Answer(question == "social", value == "SOLO")
+  $question : Question(id == "social")
+then
+  insert(new Result("ADVENTURE QUEST WORLDS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Dragon Fable"
+when
+  $answer : Answer(question == "social", value == "SOCIAL")
+  $question : Question(id == "social")
+then
+  insert(new Result("DRAGON FABLE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Wizard 101"
+when
+  $answer : Answer(question == "ageDigits", value == "ONE")
+  $question : Question(id == "ageDigits")
+then
+  insert(new Result("WIZARD 101"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Grand Fantasia"
+when
+  $answer : Answer(question == "servants", value == "YES")
+  $question : Question(id == "servants")
+then
+  insert(new Result("GRAND FANTASIA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Eden Eternal"
+when
+  $answer : Answer(question == "commitment", value == "SWITCH")
+  $question : Question(id == "commitment")
+then
+  insert(new Result("EDEN ETERNAL"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Dream of Mirror"
+when
+  $answer : Answer(question == "commitment", value == "FRIENDSHIPS")
+  $question : Question(id == "commitment")
+then
+  insert(new Result("DREAM OF MIRROR"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Lord of the Rings Online"
+when
+  $answer : Answer(question == "lotr", value == "YES")
+  $question : Question(id == "lotr")
+then
+  insert(new Result("LORD OF THE RINGS ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend 4Story"
+when
+  $answer : Answer(question == "questsPets", value == "QUESTS")
+  $question : Question(id == "questsPets")
+then
+  insert(new Result("4STORY"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Aika"
+when
+  $answer : Answer(question == "questsPets", value == "PETS")
+  $question : Question(id == "questsPets")
+then
+  insert(new Result("AIKA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Runes of Magic"
+when
+  $answer : Answer(question == "likeWow", value == "YES")
+  $question : Question(id == "likeWow")
+then
+  insert(new Result("RUNES OF MAGIC"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Crystal Saga"
+when
+  $answer : Answer(question == "features", value == "AUTOPILOT")
+  $question : Question(id == "features")
+then
+  insert(new Result("CRYSTAL SAGA"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Forsaken World"
+when
+  $answer : Answer(question == "features", value == "GOD")
+  $question : Question(id == "features")
+then
+  insert(new Result("FORSAKEN WORLD"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Drakensang"
+when
+  $answer : Answer(question == "features", value == "HACKSLASH")
+  $question : Question(id == "features")
+then
+  insert(new Result("DRAKENSANG"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Age of Conan"
+when
+  $answer : Answer(question == "dnd", value == "COMBAT")
+  $question : Question(id == "dnd")
+then
+  insert(new Result("AGE OF CONAN"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Dark Swords"
+when
+  $answer : Answer(question == "edition", value == "OLD")
+  $question : Question(id == "edition")
+then
+  insert(new Result("DARK SWORDS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Dungeons and Dragons Online"
+when
+  $answer : Answer(question == "edition", value == "CUTTING")
+  $question : Question(id == "edition")
+then
+  insert(new Result("DUNGEONS AND DRAGONS ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Star Trek Online"
+when
+  $answer : Answer(question == "mission", value == "GROUND")
+  $question : Question(id == "mission")
+then
+  insert(new Result("STAR TREK ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Dark Orbit"
+when
+  $answer : Answer(question == "depth", value == "EASY")
+  $question : Question(id == "depth")
+then
+  insert(new Result("DARK ORBIT"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend EVE Online"
+when
+  $answer : Answer(question == "depth", value == "EPIC")
+  $question : Question(id == "depth")
+then
+  insert(new Result("EVE ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend DC Universe Online"
+when
+  $answer : Answer(question == "incredibles", value == "YES")
+  $question : Question(id == "incredibles")
+then
+  insert(new Result("DC UNIVERSE ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Superhero Squad Online"
+when
+  $answer : Answer(question == "incredibles", value == "NO")
+  $question : Question(id == "incredibles")
+then
+  insert(new Result("SUPERHERO SQUAD ONLINE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend BiteFight"
+when
+  $answer : Answer(question == "werewolf", value == "YES")
+  $question : Question(id == "werewolf")
+then
+  insert(new Result("BITEFIGHT"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Glitch"
+when
+  $answer : Answer(question == "werewolf", value == "NO")
+  $question : Question(id == "werewolf")
+then
+  insert(new Result("GLITCH"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Call of Gods"
+when
+  $answer : Answer(question == "rpgElements", value == "RPG")
+  $question : Question(id == "rpgElements")
+then
+  insert(new Result("CALL OF GODS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Grepolis"
+when
+  $answer : Answer(question == "rpgElements", value == "PURE")
+  $question : Question(id == "rpgElements")
+then
+  insert(new Result("GREPOLIS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Godfather: Five Families"
+when
+  $answer : Answer(question == "setting", value == "MAFIA")
+  $question : Question(id == "setting")
+then
+  insert(new Result("GODFATHER: FIVE FAMILIES"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Castle Empire"
+when
+  $answer : Answer(question == "alliances", value == "SOLO")
+  $question : Question(id == "alliances")
+then
+  insert(new Result("CASTLE EMPIRE"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Travian"
+when
+  $answer : Answer(question == "alliances", value == "ALLIANCE")
+  $question : Question(id == "alliances")
+then
+  insert(new Result("TRAVIAN"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend 1100 AD"
+when
+  $answer : Answer(question == "control", value == "TACTICS")
+  $question : Question(id == "control")
+then
+  insert(new Result("1100 AD"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Tribal Wars"
+when
+  $answer : Answer(question == "control", value == "STRATEGIC")
+  $question : Question(id == "control")
+then
+  insert(new Result("TRIBAL WARS"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Minecraft Classic"
+when
+  $answer : Answer(question == "build", value == "BLOCKS")
+  $question : Question(id == "build")
+then
+  insert(new Result("MINECRAFT CLASSIC"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Roblox"
+when
+  $answer : Answer(question == "build", value == "LEGOS")
+  $question : Question(id == "build")
+then
+  insert(new Result("ROBLOX"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend IMVU"
+when
+  $answer : Answer(question == "chat", value == "CHAT")
+  $question : Question(id == "chat")
+then
+  insert(new Result("IMVU"));
+  delete($answer);
+  delete($question);
+end
+
+rule "Recommend Second Life"
+when
+  $answer : Answer(question == "chat", value == "CREATE")
+  $question : Question(id == "chat")
+then
+  insert(new Result("SECOND LIFE"));
+  delete($answer);
+  delete($question);
+end

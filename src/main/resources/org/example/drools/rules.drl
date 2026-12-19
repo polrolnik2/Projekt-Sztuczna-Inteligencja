@@ -1,0 +1,386 @@
+package org.example.drools;
+dialect "mvel"
+
+query "pendingQuestion"
+  $pending : Question($questionId : id)
+  not Answer(question == $questionId)
+end
+
+rule "Ask shooter location"
+when
+  $answer : Answer(question == "gameType", value == "SHOOTERS")
+  $question : Question(id == "gameType")
+then
+  insert(new Question("shooter", "WOULD YOU RATHER fight on the ground or while flying through space?",
+    [["SPACE", "Flying through space."], ["GROUND", "On the ground."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask RPG genre"
+when
+  $answer : Answer(question == "gameType", value == "RPG")
+  $question : Question(id == "gameType")
+then
+  insert(new Question("genre", "WHAT GENRE WOULD YOU LIKE? Swords and sorcery, starships, superheroes or something else?",
+    [["FANTASY", "Fantasy"], ["SCIFI", "Science Fiction"], ["SUPERHEROES", "Superheroes"], ["OTHER", "Something completely different"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask strategy setting"
+when
+  $answer : Answer(question == "gameType", value == "STRATEGY")
+  $question : Question(id == "gameType")
+then
+  insert(new Question("setting", "WOULD YOU LIKE YOUR wars and alliances in a fantasy setting, the real world, or 'the family'?",
+    [["FANTASY", "Fantasy"], ["HISTORICAL", "Historical"], ["MAFIA", "Mafia"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask virtual worlds preference"
+when
+  $answer : Answer(question == "gameType", value == "WORLDS")
+  $question : Question(id == "gameType")
+then
+  insert(new Question("world", "WOULD YOU LIKE A WORLD with games built in, or would you like a completely freeform experience?",
+    [["BUILTIN", "Built in games."], ["OPEN", "An open-ended world."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask space preference"
+when
+  $answer : Answer(question == "shooter", value == "SPACE")
+  $question : Question(id == "shooter")
+then
+  insert(new Question("space", "What means more to you, enormous large scale battles, or the ability to take precise control of your ship's every move?",
+    [["PRECISE", "Precise control"], ["BATTLES", "Big battles"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask enemy type"
+when
+  $answer : Answer(question == "shooter", value == "GROUND")
+  $question : Question(id == "shooter")
+then
+  insert(new Question("enemy", "Who would you rather fight, the military or monsters?",
+    [["MONSTERS", "Monsters"], ["MILITARY", "Military"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask monster type"
+when
+  $answer : Answer(question == "enemy", value == "MONSTERS")
+  $question : Question(id == "enemy")
+then
+  insert(new Question("monster", "Mummies or Werewolves?",
+    [["WEREWOLVES", "Werewolves"], ["MUMMIES", "Mummies"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask military character"
+when
+  $answer : Answer(question == "enemy", value == "MILITARY")
+  $question : Question(id == "enemy")
+then
+  insert(new Question("soldier", "Do you see yourself as a World War II vintage tank, or deadly cartoon soldier?",
+    [["TANK", "Tank"], ["SOLDIER", "Soldier"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask World of Warcraft history"
+when
+  $answer : Answer(question == "genre", value == "FANTASY")
+  $question : Question(id == "genre")
+then
+  insert(new Question("playedWow", "Have you played World of Warcraft?",
+    [["YES", "Yes. Been there, done that."], ["NO", "No?! 10 million players agree: this is the place to start."]],
+    java.util.Collections.emptyMap(),
+    "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask science fiction mission"
+when
+  $answer : Answer(question == "genre", value == "SCIFI")
+  $question : Question(id == "genre")
+then
+  insert(new Question("mission", "Would you like to go on ground-based missions or stick to your spaceship?",
+    [["GROUND", "Beam me down, Scotty."], ["SPACE", "I'll stick with outer space."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask superhero question"
+when
+  $answer : Answer(question == "genre", value == "SUPERHEROES")
+  $question : Question(id == "genre")
+then
+  insert(new Question("incredibles", "Are you old enough to remember when “The Incredibles” came out?",
+    [["YES", "Yes"], ["NO", "No."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask unusual world question"
+when
+  $answer : Answer(question == "genre", value == "OTHER")
+  $question : Question(id == "genre")
+then
+  insert(new Question("werewolf", "Is being a vampire-hunting werewolf strange enough for you?",
+    [["YES", "Yes."], ["NO", "No."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask involvement"
+when
+  $answer : Answer(question == "playedWow", value == "YES")
+  $question : Question(id == "playedWow")
+then
+  insert(new Question("involvement", "Are you looking for a game you can casually pick up now and then, or something more involved?",
+    [["CASUAL", "Casual"], ["INVOLVED", "Involved"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask age digits"
+when
+  $answer : Answer(question == "involvement", value == "INVOLVED")
+  $question : Question(id == "involvement")
+then
+  insert(new Question("ageDigits", "How many digits are in your age?",
+    [["ONE", "1 or “not sure”"], ["TWO", "2 or more"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask intense play preference"
+when
+  $answer : Answer(question == "involvement", value == "CASUAL")
+  $question : Question(id == "involvement")
+then
+  insert(new Question("intense", "But would you still like the option for more intense play when you have the time for it?",
+    [["YES", "Yes."], ["NO", "No thanks."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask social preference"
+when
+  $answer : Answer(question == "intense", value == "NO")
+  $question : Question(id == "intense")
+then
+  insert(new Question("social", "Would you like more social features for group play, or a challenging game world to satisfy the solo player?",
+    [["SOLO", "Solo"], ["SOCIAL", "Social"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask anime preference"
+when
+  $answer : Answer(question == "ageDigits", value == "TWO")
+  $question : Question(id == "ageDigits")
+then
+  insert(new Question("anime", "Do you like cute, wide-eyed Anime characters?",
+    [["YES", "Yes."], ["NO", "No."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask magical servants"
+when
+  $answer : Answer(question == "anime", value == "YES")
+  $question : Question(id == "anime")
+then
+  insert(new Question("servants", "Would you like to have magical servants who do the drudge work of collecting materials and crafting for you?",
+    [["YES", "Yes please!"], ["NO", "No, thanks, that's half the fun."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask commitments"
+when
+  $answer : Answer(question == "servants", value == "NO")
+  $question : Question(id == "servants")
+then
+  insert(new Question("commitment", "How are you at making commitments?",
+    [["SWITCH", "Not so great - I'd like a game where I can switch my class at any time."],
+     ["FRIENDSHIPS", "Great - I'd like a game with an emphasis on forging friendships and marriages."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask large battles"
+when
+  $answer : Answer(question == "anime", value == "NO")
+  $question : Question(id == "anime")
+then
+  insert(new Question("largeBattles", "Do you enjoy large scale battles with dozens or hundreds of players fighting each other?",
+    [["YES", "Yes."], ["NO", "Not especially..."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask Lord of the Rings preference"
+when
+  $answer : Answer(question == "largeBattles", value == "YES")
+  $question : Question(id == "largeBattles")
+then
+  insert(new Question("lotr", "Did you like the “Lord of the Rings” trilogy?",
+    [["YES", "Yes."], ["MEH", "Meh."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask quests or pets"
+when
+  $answer : Answer(question == "lotr", value == "MEH")
+  $question : Question(id == "lotr")
+then
+  insert(new Question("questsPets", "Do you prefer a game with strong quests, or awesome pets?",
+    [["QUESTS", "Quests"], ["PETS", "Pets"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask player versus player preference"
+when
+  $answer : Answer(question == "largeBattles", value == "NO")
+  $question : Question(id == "largeBattles")
+then
+  insert(new Question("pvp", "Are you looking for a game with an emphasis on player-vs-player (PvP) fighting?",
+    [["YES", "Yes."], ["NO", "No."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask World of Warcraft similarity"
+when
+  $answer : Answer(question == "pvp", value == "YES")
+  $question : Question(id == "pvp")
+then
+  insert(new Question("likeWow", "Would you like to find a game as close as possible to World of Warcraft?",
+    [["YES", "Yes"], ["NO", "No"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask distinctive features"
+when
+  $answer : Answer(question == "likeWow", value == "NO")
+  $question : Question(id == "likeWow")
+then
+  insert(new Question("features", "Which of these distinctive features appeals to you most?",
+    [["AUTOPILOT", "Auto-pilot mode to grind for you."],
+     ["GOD", "The chance to become a god."],
+     ["HACKSLASH", "Hack-n-slash dungeon diving, like Diablo."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask Dungeons and Dragons combat preference"
+when
+  $answer : Answer(question == "pvp", value == "NO")
+  $question : Question(id == "pvp")
+then
+  insert(new Question("dnd", "Are you looking for something based on the grand-daddy of RPGs, pen-and-paper Dungeons and Dragons? Or a more complex, involved combat system?",
+    [["DND", "I love D&D!"], ["COMBAT", "I want to perfect the art of crushing my enemies."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask Dungeons and Dragons edition"
+when
+  $answer : Answer(question == "dnd", value == "DND")
+  $question : Question(id == "dnd")
+then
+  insert(new Question("edition", "Do you want an old-school D&D game with low system requirements, or a cutting edge 3D D&D experience?",
+    [["OLD", "Old-school"], ["CUTTING", "Cutting edge"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask space mission preference"
+when
+  $answer : Answer(question == "mission", value == "SPACE")
+  $question : Question(id == "mission")
+then
+  insert(new Question("depth", "Would you like a game that's easy to pick up, or one that takes some getting used to but is huge, epic and involved?",
+    [["EASY", "Easy to get the hang of."], ["EPIC", "The more epic, the better."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question)
+end
+
+rule "Ask fantasy strategy preference"
+when
+  $answer : Answer(question == "setting", value == "FANTASY")
+  $question : Question(id == "setting")
+then
+  insert(new Question("rpgElements", "Would you like a game with RPG elements such as dungeon exploration, or do you want to stick with straight-up strategy?",
+    [["RPG", "RPG elements."], ["PURE", "Just strategy, please."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask game pace"
+when
+  $answer : Answer(question == "setting", value == "HISTORICAL")
+  $question : Question(id == "setting")
+then
+  insert(new Question("time", "Would you like a casual game that you can put a few minutes into now and then, or a more involved game that might become an obsession?",
+    [["INVOLVED", "Involved"], ["CASUAL", "Casual"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask alliance preference"
+when
+  $answer : Answer(question == "time", value == "INVOLVED")
+  $question : Question(id == "time")
+then
+  insert(new Question("alliances", "Do you want a game that can be played solo, or one that puts an emphasis on forming alliances?",
+    [["SOLO", "It's all me."], ["ALLIANCE", "You can't conquer the world without friends."]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask strategy control preference"
+when
+  $answer : Answer(question == "time", value == "CASUAL")
+  $question : Question(id == "time")
+then
+  insert(new Question("control", "Do you prefer higher level strategic control of a battle, or real time tactical control over your troops?",
+    [["TACTICS", "Real time Tactics"], ["STRATEGIC", "Strategic control"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask virtual world building preference"
+when
+  $answer : Answer(question == "world", value == "BUILTIN")
+  $question : Question(id == "world")
+then
+  insert(new Question("build", "Which do you prefer to build with: blocks or legos?",
+    [["BLOCKS", "Blocks"], ["LEGOS", "Legos"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
+
+rule "Ask virtual world social preference"
+when
+  $answer : Answer(question == "world", value == "OPEN")
+  $question : Question(id == "world")
+then
+  insert(new Question("chat", "Are you looking mostly to chat and make new friends, or do you want to create things, too?",
+    [["CHAT", "Chat"], ["CREATE", "Create"]], java.util.Collections.emptyMap(), "RadioButton", ""));
+  delete($answer);
+  delete($question);
+end
